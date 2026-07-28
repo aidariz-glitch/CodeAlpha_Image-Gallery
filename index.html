@@ -1,0 +1,1102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Archive — Art, Fashion, Nature</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper: #dbd49b;
+    --paper-2: #bfc38d;
+    --ink: #2D2D2D;
+    --ink-soft: #6F6A6A;
+    --rule: #E8D4D9;
+
+    --art: #D97A8D;
+    --fashion: #B07AA1;
+    --nature: #78A27C;
+    --all: #544d4d;
+
+    --shadow: 0 15px 35px rgba(0,0,0,.10);
+}
+
+  *{ box-sizing: border-box; }
+  html{ scroll-behavior: smooth; }
+
+  body{
+    margin:0;
+    background: var(--paper);
+    color: var(--ink);
+   font-family:'Poppins', sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection{ background: var(--ink); color: var(--paper); }
+
+  a{ color: inherit; }
+
+  /* ---------- texture ---------- */
+  body::before{
+    content:"";
+    position: fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:0;
+    opacity:.5;
+    background-image:
+      radial-gradient(rgba(235, 160, 203, 0.777) 1px, transparent 1px);
+    background-size:3px 3px;
+}
+
+  /* ---------- header ---------- */
+  header{
+    position: relative;
+    z-index: 2;
+    padding: 64px 6vw 40px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .eyebrow{
+    font-size: 11px;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    font-weight: 600;
+    margin: 0 0 18px;
+    display:flex;
+    align-items:center;
+    gap: 10px;
+  }
+  .eyebrow::before{
+    content:"";
+    width: 22px; height: 1px;
+    background: var(--ink-soft);
+    display:inline-block;
+  }
+
+  h1{
+    font-family:'Playfair Display', serif;
+    font-size:4rem;
+    font-weight:700;
+    color:#5B3A42;        
+    font-optical-sizing: auto;
+    font-style: italic;
+    line-height: .96;
+    margin: 0 0 22px;
+    letter-spacing: -0.01em;
+    max-width: 16ch;
+  }
+
+  .lede{
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--ink-soft);
+    max-width: 46ch;
+    margin: 0 0 34px;
+  }
+
+  .stats{
+    display:flex;
+    gap: 28px;
+    flex-wrap: wrap;
+    font-size: 12px;
+    letter-spacing: .04em;
+    color: var(--ink-soft);
+  }
+  .stats b{
+    color: var(--ink);
+    font-family:'Poppins', sans-serif;
+    font-weight: 500;
+    font-size: 15px;
+    display:block;
+    font-style: normal;
+  }
+  .stats span{ display:block; margin-top:2px; text-transform: uppercase; font-size:10px; letter-spacing:.14em;}
+
+  /* ---------- filter bar ---------- */
+  .filterbar{
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: rgba(245,240,231,0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--rule);
+    padding: 16px 6vw;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .pills{
+    display:flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .pill{
+   font-family:'Poppins', sans-serif;
+    font-size: 12.5px;
+    letter-spacing: .03em;
+    font-weight: 600;
+    padding: 9px 16px 9px 13px;
+    border-radius: 999px;
+    border: 1px solid var(--rule);
+    background: transparent;
+    color: var(--ink-soft);
+    cursor: pointer;
+    display:flex;
+    align-items:center;
+    gap: 8px;
+    transition: all .25s ease;
+  }
+  .pill .dot{
+    width: 7px; height: 7px; border-radius: 50%;
+    background: currentColor;
+    opacity: .55;
+    transition: opacity .25s ease;
+  }
+  .pill:hover{ border-color: var(--ink); color: var(--ink); }
+  .pill.active{
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--paper);
+  }
+  .pill.active .dot{ opacity: 1; background: var(--paper); }
+  .pill[data-filter="art"].active{ background: var(--art); border-color:var(--art); }
+  .pill[data-filter="fashion"].active{ background: var(--fashion); border-color:var(--fashion); }
+  .pill[data-filter="nature"].active{ background: var(--nature); border-color:var(--nature); }
+
+  .count{
+    font-size: 11px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+
+  /* ---------- gallery ---------- */
+  main{
+    position: relative;
+    z-index: 1;
+    padding: 40px 6vw 100px;
+  }
+
+  .gallery{
+    column-count: 4;
+    column-gap: 18px;
+  }
+  @media (max-width: 1180px){ .gallery{ column-count: 3; } }
+  @media (max-width: 800px){ .gallery{ column-count: 2; } }
+  @media (max-width: 520px){ .gallery{ column-count: 1; } }
+
+  .card{
+    break-inside: avoid;
+    margin-bottom: 18px;
+    position: relative;
+    cursor: pointer;
+    border-radius: 3px;
+    overflow: hidden;
+    background: var(--paper-2);
+    opacity: 1;
+    transform: scale(1) translateY(0);
+    transition: opacity .45s ease, transform .45s ease, box-shadow .35s ease;
+  }
+  .card.hide{
+    opacity: 0;
+    transform: scale(.92);
+    pointer-events: none;
+    position: absolute;
+    max-height:0;
+    margin:0;
+  }
+
+  .card img{
+    display:block;
+    width: 100%;
+    height: auto;
+    transition: transform .6s cubic-bezier(.2,.7,.2,1), filter .5s ease;
+  }
+
+  .card:hover img{ transform: scale(1.045); }
+  .card:hover{ box-shadow: var(--shadow); }
+  .card:hover .tag{ transform: translateY(0); }
+
+  .tag{
+    position:absolute;
+    left:0; right:0; bottom:0;
+    padding: 14px 16px 12px;
+    background: linear-gradient(180deg, rgba(36,31,27,0) 0%, rgba(36,31,27,.86) 70%);
+    color: #fff;
+    transform: translateY(14px);
+    transition: transform .35s cubic-bezier(.2,.7,.2,1);
+  }
+  .tag .cat{
+    font-size: 9.5px;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    opacity: .8;
+    margin-bottom: 3px;
+    display:flex;
+    align-items:center;
+    gap:6px;
+  }
+  .tag .cat .dot{ width:5px; height:5px; border-radius:50%; background:currentColor; }
+  .tag .title{
+   font-family:'Poppins', sans-serif;
+font-weight:500;
+font-style:normal;
+color:#ede8e4;
+  }
+
+  .card[data-cat="art"] .tag .cat{ color: #e8a487; }
+  .card[data-cat="fashion"] .tag .cat{ color: #e6b9cb; }
+  .card[data-cat="nature"] .tag .cat{ color: #b6d3a4; }
+
+  /* plate number, always visible top-left, faint */
+  .plate{
+    position:absolute;
+    top:10px; left:10px;
+   font-family:'Poppins', sans-serif;
+    font-size:10px;
+    letter-spacing:.06em;
+    color:#fff;
+    background: rgba(245, 224, 207, 0.782);
+    padding: 3px 7px;
+    border-radius: 3px;
+    opacity: 0;
+    transition: opacity .3s ease;
+  }
+  .card:hover .plate{ opacity: 1; }
+
+  /* ---------- empty state ---------- */
+  .empty{
+    display:none;
+    text-align:center;
+    padding: 90px 20px;
+    color: var(--ink-soft);
+  }
+  .empty.show{ display:block; }
+  .empty .glyph{
+   font-family:'Poppins', sans-serif;
+    font-style: italic;
+    font-size: 28px;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+
+  /* ---------- lightbox ---------- */
+  .lightbox{
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: rgba(203, 164, 124, 0.94);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .3s ease;
+  }
+  .lightbox.open{ opacity:1; visibility: visible; }
+
+  .lb-inner{
+    width: min(1200px, 92vw);
+    max-height: 88vh;
+    display:grid;
+    grid-template-columns: minmax(0,1fr) 300px;
+    gap: 0;
+    background: var(--paper);
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow: 0 40px 80px -20px rgba(169, 109, 109, 0.6);
+    transform: scale(.97) translateY(8px);
+    transition: transform .35s cubic-bezier(.2,.7,.2,1);
+  }
+  .lightbox.open .lb-inner{ transform: scale(1) translateY(0); }
+
+  @media (max-width: 760px){
+    .lb-inner{ grid-template-columns: 1fr; max-height: 92vh; }
+  }
+
+  .lb-image{
+    background: #7f7880;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    max-height: 88vh;
+    overflow:hidden;
+  }
+  .lb-image img{
+    max-width: 100%;
+    max-height: 88vh;
+    width: auto;
+    height: auto;
+    display:block;
+    object-fit: contain;
+  }
+
+  .lb-panel{
+    padding: 32px 28px;
+    display:flex;
+    flex-direction:column;
+    justify-content: space-between;
+    border-left: 1px solid var(--rule);
+  }
+
+  .lb-eyebrow{
+    font-size: 10px;
+    letter-spacing:.18em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    display:flex;
+    align-items:center;
+    gap:7px;
+    margin-bottom: 14px;
+  }
+  .lb-eyebrow .dot{ width:6px;height:6px;border-radius:50%; background: currentColor;}
+  .lb-title{
+ font-family:'Poppins', sans-serif;
+font-weight:500;
+font-style:normal;
+color:#ac7676;}
+  .lb-note{
+    font-size: 13.5px;
+    color: var(--ink-soft);
+    line-height: 1.6;
+  }
+  .lb-plate{
+    font-size: 11px;
+    color: var(--ink-soft);
+    letter-spacing: .06em;
+    margin-top: 22px;
+    border-top: 1px solid var(--rule);
+    padding-top: 14px;
+  }
+
+  .lb-nav{
+    display:flex;
+    justify-content: space-between;
+    align-items:center;
+    margin-top: 22px;
+  }
+  .lb-btn{
+   font-family:'Poppins', sans-serif;   
+    font-size: 12px;
+    letter-spacing:.06em;
+    font-weight:600;
+    background: none;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    padding: 9px 15px;
+    cursor:pointer;
+    color: var(--ink);
+    display:flex; align-items:center; gap:6px;
+    transition: all .2s ease;
+  }
+  .lb-btn:hover{ background: var(--ink); color: var(--paper); border-color: var(--ink); }
+
+  .lb-close{
+    position:absolute;
+    top: 22px; right: 22px;
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.532);
+    background: rgba(186, 128, 128, 0.882);
+    color: #fff;
+    font-size: 16px;
+    cursor:pointer;
+    display:flex; align-items:center; justify-content:center;
+    transition: background .2s ease;
+  }
+  .lb-close:hover{ background: rgba(158, 126, 85, 0.712); }
+
+  .lb-arrow{
+    position:absolute;
+    top:50%;
+    transform: translateY(-50%);
+    width: 46px; height: 46px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,.25);
+    background: rgba(255,255,255,.06);
+    color:#fff;
+    display:flex; align-items:center; justify-content:center;
+    cursor:pointer;
+    font-size: 18px;
+    transition: background .2s ease;
+  }
+  .lb-arrow:hover{ background: rgba(255,255,255,.2); }
+  .lb-arrow.prev{ left: 18px; }
+  .lb-arrow.next{ right: 18px; }
+  @media (max-width: 760px){
+    .lb-arrow{ display:none; }
+  }
+
+  .lb-hint{
+    font-size: 10px;
+    color: var(--ink-soft);
+    letter-spacing: .05em;
+  }
+
+  footer{
+    position: relative; z-index:1;
+    padding: 30px 6vw 50px;
+    border-top: 1px solid var(--rule);
+    font-size: 11px;
+    color: var(--ink-soft);
+    letter-spacing: .04em;
+    display:flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ transition-duration: .01ms !important; scroll-behavior: auto !important; }
+  }
+
+  /* focus visibility */
+  button:focus-visible, .card:focus-visible{
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <p class="eyebrow">Personal Archive · No. 001</p>
+  <h1>A field guide to what<br>caught the eye.</h1>
+  <p class="lede">Fifty-one plates, sorted into three drawers — illustrated stories, outfit studies, and the natural world. Filter by drawer, or open any plate to see it full size.</p>
+  <div class="stats" id="stats"></div>
+</header>
+
+<div class="filterbar">
+  <div class="pills" id="pills">
+    <button class="pill active" data-filter="all" style="color:var(--all)"><span class="dot"></span>All</button>
+    <button class="pill" data-filter="art" style="color:var(--art)"><span class="dot"></span>Art</button>
+    <button class="pill" data-filter="fashion" style="color:var(--fashion)"><span class="dot"></span>Fashion</button>
+    <button class="pill" data-filter="nature" style="color:var(--nature)"><span class="dot"></span>Nature</button>
+  </div>
+  <div class="count" id="visibleCount"></div>
+</div>
+
+<main>
+  <div class="gallery" id="gallery"></div>
+  <div class="empty" id="empty">
+    <div class="glyph">Nothing in this drawer</div>
+    <div>Try another category.</div>
+  </div>
+</main>
+
+<footer>
+  <span>Archive — curated collection</span>
+  <span id="footCount"></span>
+</footer>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer">
+  <button class="lb-close" id="lbClose" aria-label="Close">&times;</button>
+  <button class="lb-arrow prev" id="lbPrev" aria-label="Previous">&#8249;</button>
+  <button class="lb-arrow next" id="lbNext" aria-label="Next">&#8250;</button>
+  <div class="lb-inner">
+    <div class="lb-image"><img id="lbImg" src="" alt=""></div>
+    <div class="lb-panel">
+      <div>
+        <p class="lb-eyebrow" id="lbEyebrow"><span class="dot"></span><span></span></p>
+        <h2 class="lb-title" id="lbTitle"></h2>
+        <p class="lb-note" id="lbNote"></p>
+      </div>
+      <div>
+        <div class="lb-nav">
+          <button class="lb-btn" id="lbPrevBtn">&#8592; Prev</button>
+          <span class="lb-hint">Esc to close · &#8592; &#8594; to browse</span>
+          <button class="lb-btn" id="lbNextBtn">Next &#8594;</button>
+        </div>
+        <p class="lb-plate" id="lbPlate"></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ===================== DATA ===================== */
+const CATS = {
+  art:     { label: "Art",     accent: "#B5502E" },
+  fashion: { label: "Fashion", accent: "#8E5F73" },
+  nature:  { label: "Nature",  accent: "#5C7752" },
+};
+
+const ITEMS = [
+  // ---------------- ART ----------------
+ 
+{
+cat:"art",
+src:"images/art-illus/aurelien_dumont-goldengate-9830906_1920.png",
+title:"Steel Against Sky",
+note:"A minimalist study of the Golden Gate's north tower."
+},
+
+{
+cat:"art",
+src:"images/art-illus/betidraws-deer-7674451_1920.jpg",
+title:"Moonlit Deer",
+note:"A peaceful deer beneath a glowing moon."
+},
+
+{
+cat:"art",
+src:"images/art-illus/betidraws-little-red-riding-hood-9724469_1920.jpg",
+title:"Into the Hush",
+note:"A red cloak walking through a mysterious forest."
+},
+
+{
+cat:"art",
+src:"images/art-illus/betidraws-little-red-riding-hood-10267172_1920.jpg",
+title:"Deep Woods",
+note:"Another perspective of Little Red Riding Hood."
+},
+
+{
+cat:"art",
+src:"images/art-illus/betidraws-mermaid-10256597_1920.jpg",
+title:"Sea Princess",
+note:"A dreamy underwater fantasy."
+},
+
+{
+cat:"art",
+src:"images/art-illus/betidraws-wolf-10351433_1920.jpg",
+title:"The Watcher",
+note:"A wolf standing quietly in the forest."
+},
+
+{
+cat:"art",
+src:"images/art-illus/creativecanvasshop-brazil-10104348_1920.png",
+title:"Brazil Colors",
+note:"Colorful city artwork."
+},
+
+{
+cat:"art",
+src:"images/art-illus/hardae-mountain-8466950_1920.png",
+title:"Mountain Calm",
+note:"Simple mountain illustration."
+},
+
+{
+cat:"art",
+src:"images/art-illus/pfefferminza_viktualia-flower-9694798_1920.png",
+title:"Sunflowers",
+note:"A warm floral illustration."
+},
+
+{
+cat:"art",
+src:"images/art-illus/regencygirl123-landscape-10004860_1920.jpg",
+title:"Evening Landscape",
+note:"Minimal landscape art."
+},
+
+{
+cat:"art",
+src:"images/art-illus/regencygirl123-lighthouse-9761567_1920.png",
+title:"Lighthouse",
+note:"A peaceful sunset lighthouse."
+},
+
+{
+cat:"art",
+src:"images/art-illus/the_aju-happy-valentines-day-10067260_1920.png",
+title:"Spring Blossom",
+note:"Cherry blossom illustration."
+},
+
+{
+cat:"art",
+src:"images/art-illus/tiemcuala12-leaves-9461854_1920.jpg",
+title:"Autumn Leaves",
+note:"Decorative leaf artwork."
+},
+
+{
+cat:"art",
+src:"images/art-illus/tilixia-summer-bee-10231443_1920.jpg",
+title:"Summer Bee",
+note:"A bee resting on a flower."
+},
+
+{
+cat:"art",
+src:"images/art-illus/whyxing-chinese-painting-10006608_1920.png",
+title:"Chinese Ink",
+note:"Traditional ink painting of a cat."
+},
+
+{
+cat:"art",
+src:"images/art-illus/whyxing-chinese-painting-10006613_1920.png",
+title:"Ink Deer",
+note:"Minimal Chinese ink art."
+},
+
+{
+cat:"art",
+src:"images/art-illus/whyxing-fox-10211862_1920.png",
+title:"Fox Spirit",
+note:"Ink fox illustration."
+},
+
+{
+cat:"art",
+src:"images/art-illus/ylanite_nietjuhart-boho-9888490_1920.jpg",
+title:"Boho Leaves",
+note:"Modern botanical artwork."
+},
+
+  // ---------------- FASHION ----------------
+{
+cat:"fashion",
+src:"images/fashion/fashion-1.jpeg",
+title:"Lilac Denim",
+note:"A soft lilac and denim outfit with a modest aesthetic."
+},
+
+{
+cat:"fashion",
+src:"images/fashion/fashion-2.jpeg",
+title:"Classic Beige",
+note:"A timeless neutral outfit with elegant layering."
+},
+
+{
+cat:"fashion",
+src:"images/fashion/download (2).jpeg",
+title:"Street Casual",
+note:"A relaxed everyday outfit with modern accessories."
+},
+
+{
+cat:"fashion",
+src:"images/fashion/download (9).jpeg",
+title:"Cozy red",
+note:"A comfortable oversized hoddie paired with denim."
+},
+
+{
+cat:"fashion",
+src:"images/fashion/fashion-5.jpeg",
+title:"Autumn Layers",
+note:"Warm brown tones perfect for cooler days."
+},
+
+{
+cat:"fashion",
+src:"images/fashion/download (11).jpeg",
+title:"Burgundy Chic",
+note:" A bold, modest blend of vintage and modern flair."
+},
+
+{
+cat:"fashion",
+src:"images/fashion/download (12).jpeg",
+title:"Crimson Elegance",
+note:"A coordinated red and cream outfit with graceful styling."
+},
+
+{
+cat:"fashion",
+src:"images/fashion/download (13).jpeg",
+title:"Urban Pastel ",
+note:" A relaxed blend of muted tones and vintage charm."
+},
+
+{
+cat:"fashion",
+src:"images/fashion/fashion-9.jpeg",
+title:"Earth Tones",
+note:"Neutral shades inspired by everyday comfort."
+},
+
+{
+cat:"fashion",
+src:"images/fashion/download (14).jpeg",
+title:"Minimal brown",
+note:"Clean brown styling with a modern minimalist touch."
+},
+
+{
+cat:"fashion",
+src:"images/fashion/fashion-11.jpeg",
+title:"Elegant Neutrals",
+note:"A sophisticated modest outfit in warm beige colors."
+},
+
+{
+cat:"fashion",
+src:"images/fashion/download (15).jpeg",
+title:"Soft Sage",
+note:"A calm sage grey-brown palette with check fabrics."
+},
+
+{
+cat:"fashion",
+src:"images/fashion/fashion-13.jpeg",
+title:"Autumn Skirt",
+note:"A cozy brown skirt outfit for casual occasions."
+},
+
+{
+cat:"fashion",
+src:"images/fashion/fashion-14.jpeg",
+title:"Coffee Style",
+note:"Earthy coffee shades with classic accessories."
+},
+
+{
+cat:"fashion",
+src:"images/fashion/fashion-15.jpeg",
+title:"Denim Dreams",
+note:"A denim-inspired outfit with soft blue accents."
+},
+
+{
+cat:"fashion",
+src:"images/fashion/fashion-16.jpeg",
+title:"Maroon Mood",
+note:"A bold maroon combination with elegant layering."
+},
+
+{
+cat:"fashion",
+src:"images/fashion/fashion-17.jpeg",
+title:"Sunny Neutrals",
+note:"Warm yellow and cream tones with minimalist styling."
+},
+
+{
+cat:"fashion",
+src:"images/fashion/download (16).jpeg",
+title:"Sporty Green",
+note:"A casual sporty look with green highlights."
+},
+
+{
+cat:"fashion",
+src:"images/fashion/fashion-19.jpeg",
+title:"Modern Classic",
+note:"A balanced mix of burgundy and navy fashion."
+},
+
+{
+cat:"fashion",
+src:"images/fashion/download (17).jpeg",
+title:"Vintage Charm",
+note:"Effortless modesty with a touch of retro flair"
+},
+
+{
+cat:"fashion",
+src:"images/fashion/fashion-21.jpeg",
+title:"Midnight Black",
+note:"A sophisticated all-black outfit with luxury accessories."
+},
+
+{
+cat:"fashion",
+src:"images/fashion/download (18).jpeg",
+title:"Simple Elegance",
+note:"A minimalist dream outfit with effortless style."
+},
+
+{
+cat:"fashion",
+src:"images/fashion/fashion-23.jpeg",
+title:"Chocolate Brown",
+note:"Rich brown tones paired with classic fashion pieces."
+},
+
+{
+cat:"fashion",
+src:"images/fashion/fashion-24.jpeg",
+title:"Fresh Mint",
+note:"A refreshing mint green outfit for a light everyday look."
+},
+
+  // ---------------- NATURE ----------------
+
+{
+cat:"nature",
+src:"images/nature/ahmetyuksek-lake-10359152_1920.jpg",
+title:"Mountain Lake",
+note:"A peaceful lake surrounded by majestic mountains."
+},
+
+{
+cat:"nature",
+src:"images/nature/ahmetyuksek-wildlife-9797156_1920.jpg",
+title:"Golden Fields",
+note:"Rolling green fields glowing under the warm sunlight."
+},
+
+{
+cat:"nature",
+src:"images/nature/ariel_hernandez-butterfly-10303163_1920.jpg",
+title:"Butterfly Glow",
+note:"A colorful butterfly resting among fresh green leaves."
+},
+
+{
+cat:"nature",
+src:"images/nature/bernhardjaeck-swans-10328347_1920.jpg",
+title:"Graceful Swans",
+note:"Elegant swans floating peacefully across calm waters."
+},
+
+{
+cat:"nature",
+src:"images/nature/carla_manneh-tiger-10327175_1920.jpg",
+title:"Silent Hunter",
+note:"A majestic tiger resting quietly in the water."
+},
+
+{
+cat:"nature",
+src:"images/nature/jonathanpayne-astronomy-10324870_1920.jpg",
+title:"Starry Night",
+note:"The Milky Way shining brightly across the night sky."
+},
+
+{
+cat:"nature",
+src:"images/nature/miezekieze-cat-10345214_1920.jpg",
+title:"Curious Cat",
+note:"A playful cat peeking through a window."
+},
+
+{
+cat:"nature",
+src:"images/nature/ruslansikunov-daisy-9920493_1920.jpg",
+title:"White Daisy",
+note:"A beautiful daisy blooming in soft natural light."
+},
+
+{
+cat:"nature",
+src:"images/nature/silviovalentt-deer-10280472_1920.jpg",
+title:"Forest Deer",
+note:"A gentle deer hiding among the woodland trees."
+},
+
+{
+cat:"nature",
+src:"images/nature/skyblue_777-mountains-10320942_1920.jpg",
+title:"Alpine Valley",
+note:"Snowy mountains overlooking a peaceful green valley."
+},
+
+{
+cat:"nature",
+src:"images/nature/skyblue_777-mountains-10320942_1920 (1).jpg",
+title:"Mountain Escape",
+note:"Another stunning view of towering mountain landscapes."
+},
+
+{
+cat:"nature",
+src:"images/nature/storme22k-lizard-10350485_1920.jpg",
+title:"Desert Lizard",
+note:"A close-up portrait of a lizard basking in the sun."
+},
+
+{
+cat:"nature",
+src:"images/nature/tobeicher-forest-10340608_1920.jpg",
+title:"Morning Forest",
+note:"Golden sunlight filtering through a peaceful forest."
+},
+
+{
+cat:"nature",
+src:"images/nature/wolfgang_hasselmann-winter-landscape-10317137_1920.jpg",
+title:"Winter Morning",
+note:"A breathtaking snowy landscape beneath a pastel sky."
+},
+
+{
+cat:"nature",
+src:"images/nature/wolfgang_hasselmann-zebra-10317139_1920.jpg",
+title:"Wild Zebra",
+note:"A striking portrait of a zebra standing in nature."
+},
+];
+
+/* ===================== BUILD GALLERY ===================== */
+const gallery = document.getElementById('gallery');
+const emptyEl = document.getElementById('empty');
+const visibleCountEl = document.getElementById('visibleCount');
+const footCountEl = document.getElementById('footCount');
+const statsEl = document.getElementById('stats');
+
+// per-category running plate numbers
+const catCounters = { art:0, fashion:0, nature:0 };
+ITEMS.forEach((item, i) => {
+  catCounters[item.cat]++;
+  item.plateNum = catCounters[item.cat];
+  item.index = i;
+});
+
+// stats block
+const counts = { art:0, fashion:0, nature:0 };
+ITEMS.forEach(i => counts[i.cat]++);
+statsEl.innerHTML = `
+  <div><b>${ITEMS.length}</b><span>Total plates</span></div>
+  <div><b>${counts.art}</b><span>Art</span></div>
+  <div><b>${counts.fashion}</b><span>Fashion</span></div>
+  <div><b>${counts.nature}</b><span>Nature</span></div>
+`;
+
+function buildCard(item){
+  const card = document.createElement('figure');
+  card.className = 'card';
+  card.dataset.cat = item.cat;
+  card.dataset.index = item.index;
+  card.tabIndex = 0;
+  card.setAttribute('role','button');
+  card.setAttribute('aria-label', `Open ${item.title}`);
+
+  card.innerHTML = `
+    <span class="plate">${CATS[item.cat].label} — Pl. ${String(item.plateNum).padStart(2,'0')}</span>
+    <img src="${item.src}" alt="${item.title}" loading="lazy">
+    <figcaption class="tag">
+      <span class="cat"><span class="dot"></span>${CATS[item.cat].label}</span>
+      <span class="title">${item.title}</span>
+    </figcaption>
+  `;
+  card.addEventListener('click', () => openLightbox(item.index));
+  card.addEventListener('keydown', (e) => {
+    if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openLightbox(item.index); }
+  });
+  return card;
+}
+
+ITEMS.forEach(item => gallery.appendChild(buildCard(item)));
+
+function updateCounts(activeFilter){
+  const cards = [...gallery.children];
+  const visible = cards.filter(c => activeFilter==='all' || c.dataset.cat===activeFilter);
+  visibleCountEl.textContent = `${visible.length} of ${ITEMS.length} plates`;
+  footCountEl.textContent = `Showing ${visible.length} — filtered by ${CATS[activeFilter]?CATS[activeFilter].label:'All'}`;
+  emptyEl.classList.toggle('show', visible.length === 0);
+}
+updateCounts('all');
+
+/* ===================== FILTERING ===================== */
+const pills = document.querySelectorAll('.pill');
+pills.forEach(pill => {
+  pill.addEventListener('click', () => {
+    pills.forEach(p => p.classList.remove('active'));
+    pill.classList.add('active');
+    const filter = pill.dataset.filter;
+
+    [...gallery.children].forEach((card, i) => {
+      const match = filter === 'all' || card.dataset.cat === filter;
+      if(match){
+        card.classList.remove('hide');
+        card.style.transitionDelay = (i % 12) * 18 + 'ms';
+      } else {
+        card.classList.add('hide');
+        card.style.transitionDelay = '0ms';
+      }
+    });
+    updateCounts(filter);
+  });
+});
+
+/* ===================== LIGHTBOX ===================== */
+const lightbox = document.getElementById('lightbox');
+const lbImg = document.getElementById('lbImg');
+const lbTitle = document.getElementById('lbTitle');
+const lbNote = document.getElementById('lbNote');
+const lbEyebrow = document.getElementById('lbEyebrow').querySelector('span:last-child');
+const lbPlate = document.getElementById('lbPlate');
+const lbClose = document.getElementById('lbClose');
+const lbPrev = document.getElementById('lbPrev');
+const lbNext = document.getElementById('lbNext');
+const lbPrevBtn = document.getElementById('lbPrevBtn');
+const lbNextBtn = document.getElementById('lbNextBtn');
+
+let currentIndex = 0;
+
+function getActiveFilter(){
+  return document.querySelector('.pill.active').dataset.filter;
+}
+
+function visibleIndices(){
+  const filter = getActiveFilter();
+  return ITEMS
+    .map((it,i)=>i)
+    .filter(i => filter === 'all' || ITEMS[i].cat === filter);
+}
+
+function openLightbox(index){
+  currentIndex = index;
+  renderLightbox();
+  lightbox.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeLightbox(){
+  lightbox.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function renderLightbox(){
+  const item = ITEMS[currentIndex];
+  lbImg.src = item.src;
+  lbImg.alt = item.title;
+  lbTitle.textContent = item.title;
+  lbNote.textContent = item.note;
+  lbEyebrow.textContent = CATS[item.cat].label;
+  document.getElementById('lbEyebrow').style.color = CATS[item.cat].accent;
+  lbPlate.textContent = `Plate ${String(item.plateNum).padStart(2,'0')} of ${counts[item.cat]} — ${CATS[item.cat].label} drawer`;
+}
+
+function step(dir){
+  const list = visibleIndices();
+  if(list.length === 0) return;
+  const pos = list.indexOf(currentIndex);
+  let nextPos;
+  if(pos === -1){
+    nextPos = 0;
+  } else {
+    nextPos = (pos + dir + list.length) % list.length;
+  }
+  currentIndex = list[nextPos];
+  renderLightbox();
+}
+
+lbClose.addEventListener('click', closeLightbox);
+lbPrev.addEventListener('click', () => step(-1));
+lbNext.addEventListener('click', () => step(1));
+lbPrevBtn.addEventListener('click', () => step(-1));
+lbNextBtn.addEventListener('click', () => step(1));
+
+lightbox.addEventListener('click', (e) => {
+  if(e.target === lightbox) closeLightbox();
+});
+
+document.addEventListener('keydown', (e) => {
+  if(!lightbox.classList.contains('open')) return;
+  if(e.key === 'Escape') closeLightbox();
+  if(e.key === 'ArrowRight') step(1);
+  if(e.key === 'ArrowLeft') step(-1);
+});
+</script>
+</body>
+</html>
